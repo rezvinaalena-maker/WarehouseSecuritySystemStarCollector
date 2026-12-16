@@ -624,8 +624,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f7b6caac5137e74e86372db05de05bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarPlayer
-  _moveAction: {fileID: 0}
-  _dashAction: {fileID: 0}
+  _moveAction: {fileID: -5170112936829265081, guid: b31f76380d2f04e4dbbd614449e9be9d, type: 3}
+  _dashAction: {fileID: 5662116588398579709, guid: b31f76380d2f04e4dbbd614449e9be9d, type: 3}
   _moveSpeed: 6
   _dashForce: 16
   _dashDuration: 0.2
