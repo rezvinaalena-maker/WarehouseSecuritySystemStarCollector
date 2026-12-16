@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1051272136274899949}
   - component: {fileID: 1641158108629207539}
   m_Layer: 0
-  m_Name: Box
+  m_Name: Obstacle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

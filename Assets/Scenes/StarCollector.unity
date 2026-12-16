@@ -509,6 +509,7 @@ GameObject:
   - component: {fileID: 732248537}
   - component: {fileID: 732248541}
   - component: {fileID: 732248542}
+  - component: {fileID: 732248544}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -623,28 +624,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f7b6caac5137e74e86372db05de05bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarPlayer
-  moveAction: {fileID: -5170112936829265081, guid: b31f76380d2f04e4dbbd614449e9be9d, type: 3}
-  dashAction: {fileID: 5662116588398579709, guid: b31f76380d2f04e4dbbd614449e9be9d, type: 3}
-  moveSpeed: 6
-  dashForce: 16
-  dashDuration: 0.2
-  dashCooldown: 2
-  boostMultiplier: 1.6
-  onCrystalCollected:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 767867004}
-        m_TargetAssemblyTypeName: RoundManager, Assembly-CSharp
-        m_MethodName: AddScoreFromPlayer
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+  _moveAction: {fileID: 0}
+  _dashAction: {fileID: 0}
+  _moveSpeed: 6
+  _dashForce: 16
+  _dashDuration: 0.2
+  _dashCooldown: 2
 --- !u!54 &732248542
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -672,6 +657,31 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!143 &732248544
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 732248536}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2
+  m_Radius: 0.5
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &767867003
 GameObject:
   m_ObjectHideFlags: 0
@@ -683,7 +693,7 @@ GameObject:
   - component: {fileID: 767867005}
   - component: {fileID: 767867004}
   m_Layer: 0
-  m_Name: RoundManager
+  m_Name: Round
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -698,38 +708,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 767867003}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9208197db296c194ba19535a84ccfafa, type: 3}
+  m_Script: {fileID: 11500000, guid: 3b00b70810727f348a6e3c0b11323135, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoundManager
-  roundDuration: 60
-  player: {fileID: 732248541}
-  onRoundEnded:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 732248541}
-        m_TargetAssemblyTypeName: StarPlayer, Assembly-CSharp
-        m_MethodName: DisableControl
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1010133103}
-        m_TargetAssemblyTypeName: CrystalSpawner, Assembly-CSharp
-        m_MethodName: StopSpawning
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+  _roundDuration: 60
+  _player: {fileID: 732248541}
+  _spawner: {fileID: 1010133103}
 --- !u!4 &767867005
 Transform:
   m_ObjectHideFlags: 0
@@ -871,7 +855,7 @@ GameObject:
   - component: {fileID: 1010133099}
   - component: {fileID: 1010133103}
   m_Layer: 0
-  m_Name: Plane
+  m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -984,13 +968,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a20c42c143e014045999ae66e2d401eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrystalSpawner
-  normalCrystalPrefab: {fileID: -3087285487295732834, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
-  goldenCrystalPrefab: {fileID: -3087285487295732834, guid: e4ea8ef41bfcc804597d517700051f2e, type: 3}
-  goldenChance: 0.25
-  areaSize: {x: 10, y: 10}
-  spawnHeight: 0.7
-  spawnInterval: 1.5
-  maxCrystals: 6
+  _normalCrystalPrefab: {fileID: -3087285487295732834, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
+  _goldenCrystalPrefab: {fileID: 7919520159799874897, guid: f305a7a08ce9c6348947154690214216, type: 3}
+  _goldenChance: 0.25
+  _areaSize: {x: 10, y: 10}
+  _spawnHeight: 0.7
+  _spawnInterval: 1.5
+  _maxCrystalCount: 6
 --- !u!1 &1011473060
 GameObject:
   m_ObjectHideFlags: 0

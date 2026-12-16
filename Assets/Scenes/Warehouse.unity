@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 129013690}
   - component: {fileID: 129013689}
   m_Layer: 0
-  m_Name: Wall
+  m_Name: WallLeft
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -283,7 +283,7 @@ GameObject:
   - component: {fileID: 177167171}
   - component: {fileID: 177167175}
   m_Layer: 0
-  m_Name: ' Lamp'
+  m_Name: Lamp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -394,10 +394,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b09a35eed0ff436409bff2d2ecadce8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AlarmLamp
-  calmColor: {r: 0, g: 1, b: 0.39024395, a: 1}
-  alarmColor: {r: 1, g: 0, b: 0, a: 1}
-  alarmDuration: 4
-  blinkInterval: 0.25
+  _camera: {fileID: 1593078378}
+  _calmColor: {r: 0, g: 1, b: 0, a: 1}
+  _alarmColor: {r: 1, g: 0, b: 0, a: 1}
+  _alarmDuration: 4
+  _blinkInterval: 0.25
 --- !u!1 &254448397
 GameObject:
   m_ObjectHideFlags: 0
@@ -411,7 +412,7 @@ GameObject:
   - component: {fileID: 254448399}
   - component: {fileID: 254448398}
   m_Layer: 0
-  m_Name: Warehouse.Floor
+  m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -912,7 +913,7 @@ GameObject:
   - component: {fileID: 412938254}
   - component: {fileID: 412938253}
   m_Layer: 0
-  m_Name: Wall
+  m_Name: WallRight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1286,6 +1287,7 @@ GameObject:
   - component: {fileID: 1131675609}
   - component: {fileID: 1131675614}
   - component: {fileID: 1131675613}
+  - component: {fileID: 1131675615}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1427,6 +1429,20 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1131675615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1131675608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5501f4c2341b4dd42894fc50c8f1803a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMover
+  _moveSpeed: 5
+  _rotationSpeed: 150
 --- !u!1001 &1451655000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1502,7 +1518,7 @@ GameObject:
   - component: {fileID: 1541488175}
   - component: {fileID: 1541488174}
   m_Layer: 0
-  m_Name: Wall
+  m_Name: WallFront
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1728,24 +1744,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37839b8be5948b747a74c521451f4b13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SecurityCamera
-  patrolAngle: 45
-  rotationSpeed: 40
-  pauseDuration: 1
-  onPlayerSpotted:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 177167175}
-        m_TargetAssemblyTypeName: AlarmLamp, Assembly-CSharp
-        m_MethodName: TriggerAlarm
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+  _patrolAngle: 45
+  _rotationSpeed: 40
+  _pauseDuration: 1
+  _toggleKey: 102
 --- !u!54 &1593078379
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1786,7 +1788,7 @@ GameObject:
   - component: {fileID: 1747972551}
   - component: {fileID: 1747972550}
   m_Layer: 0
-  m_Name: Wall
+  m_Name: WallBack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

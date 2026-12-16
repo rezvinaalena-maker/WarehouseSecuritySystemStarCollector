@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4089281195793086159
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -3087285487295732834, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
+      propertyPath: _points
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: -3087285487295732834, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
+      propertyPath: _givesSpeedBoost
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1247360051944568305, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1247360051944568305, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1247360051944568305, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1247360051944568305, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1247360051944568305, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1247360051944568305, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1247360051944568305, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1247360051944568305, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1247360051944568305, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1247360051944568305, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6701788245268609546, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: edb24979c6fad06409796d447075bc04, type: 2}
+    - target: {fileID: 7887312109811380261, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
+      propertyPath: m_Name
+      value: GoldenCrystal
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0f37dd93551900f4bb6e0cd59f018acc, type: 3}
